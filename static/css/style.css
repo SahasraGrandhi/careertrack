@@ -1,0 +1,46 @@
+body {
+    background-color: #f8f9fa;
+}
+
+h2 {
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.btn {
+    margin-right: 5px;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: #0d6efd;
+    outline: none;
+}
+.card {
+    border: none;
+}
+
+h3 {
+    letter-spacing: 0.5px;
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+textarea {
+    height: 120px;   /* instead of giant monster box */
+    resize: vertical;
+}

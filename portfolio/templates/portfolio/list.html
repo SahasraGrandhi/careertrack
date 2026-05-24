@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">Projects</h2>
+
+<!-- STATUS FILTERS -->
+<div class="mb-3">
+    <a href="?status=Not Started" class="btn btn-outline-secondary btn-sm">Not Started</a>
+    <a href="?status=In Progress" class="btn btn-outline-primary btn-sm">In Progress</a>
+    <a href="?status=Completed" class="btn btn-outline-success btn-sm">Completed</a>
+    <a href="{% url 'project_list' %}" class="btn btn-dark btn-sm">All</a>
+</div>
+
+<!-- SEARCH -->
+<form method="get" class="mb-3 d-flex gap-2">
+    <input type="text" name="q" placeholder="Search projects..." class="form-control">
+    <button class="btn btn-outline-primary">Search</button>
+</form>
+
+<!-- ADD BUTTON -->
+<a href="{% url 'add_project' %}" class="btn btn-success mb-3">
+    + Add Project
+</a>
+
+<!-- PROJECT CARDS -->
+<div class="row">
+    {% for project in projects %}
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm p-3" style="border-radius: 15px;">
+
+            <h5>{{ project.title }}</h5>
+
+            <p class="mb-1">
+                Status: <strong>{{ project.status }}</strong>
+            </p>
+
+            <p class="text-muted">
+                {{ project.description|truncatewords:15 }}
+            </p>
+
+            {% if project.github_link %}
+            <p>
+                <a href="{{ project.github_link }}" target="_blank">🔗 GitHub</a>
+            </p>
+            {% endif %}
+
+            <div class="mt-2">
+        <a href="{% url 'update_project' project.id %}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{% url 'delete_project' project.id %}" class="btn btn-sm btn-danger">Delete</a>
+        <a href="{% url 'project_detail' project.id %}" class="btn btn-sm btn-info">View</a>
+            </div>
+
+        </div>
+    </div>
+    {% empty %}
+        <p>No projects found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

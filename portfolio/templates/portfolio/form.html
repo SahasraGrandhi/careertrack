@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+
+    <div class="card shadow-lg p-4 mt-4" style="width: 650px; border-radius: 20px;">
+
+        <h3 class="text-center mb-4 fw-bold">Add Project</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                {{ form.title }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                {{ form.status }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Project Date</label>
+                {{ form.project_date }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">GitHub Link</label>
+                {{ form.github_link }}
+            </div>
+
+            <hr>
+
+            <h5 class="mb-3">Technical Details</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Technologies Used</label>
+                {{ form.technologies_used }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Concepts Learned</label>
+                {{ form.concepts_learned }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Challenges Faced</label>
+                {{ form.challenges_faced }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Learnings</label>
+                {{ form.learnings }}
+            </div>
+
+            <button class="btn btn-primary w-100 mt-3" style="border-radius: 10px;">
+                Save Project
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

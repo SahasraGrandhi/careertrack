@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ app.company }} - {{ app.role }}</h2>
+
+<p><strong>Status:</strong> {{ app.status }}</p>
+<p><strong>Applied Date:</strong> {{ app.applied_date }}</p>
+
+<hr>
+
+<h5>Reflection</h5>
+
+<p><strong>Experience:</strong> {{ app.experience_notes }}</p>
+<p><strong>Strengths:</strong> {{ app.strengths }}</p>
+<p><strong>Improvements:</strong> {{ app.improvements }}</p>
+<p><strong>Mistakes:</strong> {{ app.mistakes }}</p>
+
+<hr>
+
+<h5>Links</h5>
+
+{% if app.application_link %}
+<p><a href="{{ app.application_link }}" target="_blank">Application Link</a></p>
+{% endif %}
+
+{% if app.notes_link %}
+<p><a href="{{ app.notes_link }}" target="_blank">Notes</a></p>
+{% endif %}
+
+<a href="/" class="btn btn-secondary">Back</a>
+
+{% endblock %}

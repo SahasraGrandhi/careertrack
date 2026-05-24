@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+
+    <div class="card shadow-lg p-4 mt-4" style="width: 650px; border-radius: 15px;">
+
+        <h3 class="text-center mb-4">Application Form</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- BASIC INFO -->
+            <h5 class="mb-3">Basic Info</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Company</label>
+                {{ form.company }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Role</label>
+                {{ form.role }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                {{ form.status }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Resume Used</label>
+                {{ form.resume_used }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Application Link</label>
+                {{ form.application_link }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Notes Link</label>
+                {{ form.notes_link }}
+            </div>
+
+            <hr>
+
+            <!-- REFLECTION -->
+            <h5 class="mb-3">Reflection</h5>
+
+            <div class="mb-3">
+                <label class="form-label">Experience Notes</label>
+                {{ form.experience_notes }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Strengths</label>
+                {{ form.strengths }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Improvements</label>
+                {{ form.improvements }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mistakes</label>
+                {{ form.mistakes }}
+            </div>
+
+            <button class="btn btn-primary w-100 mt-3">
+                Save Application
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
