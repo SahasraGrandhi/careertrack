@@ -1,0 +1,62 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{ request.user.first_name|default:request.user.username }} 👋</h2>
+
+<hr>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Applications</h5>
+                <h2>{{ application_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Projects</h5>
+                <h2>{{ project_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Certificates</h5>
+                <h2>{{ certification_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4>Recent Applications</h4>
+
+{% if recent_applications %}
+
+<ul>
+
+{% for app in recent_applications %}
+
+<li>{{ app.company }} - {{ app.role }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<p>No applications added yet.</p>
+
+{% endif %}
+
+{% endblock %}

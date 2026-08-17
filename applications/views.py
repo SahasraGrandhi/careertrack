@@ -61,7 +61,7 @@ def update_application(request, id):
 def delete_application(request, id):
     app = get_object_or_404(Application, id=id, user=request.user)  # 🔒 secure access
     app.delete()
-    return redirect('')
+    return redirect("application_list")
 
 
 

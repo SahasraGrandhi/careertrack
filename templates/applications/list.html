@@ -1,0 +1,28 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>My Applications</h2>
+
+<a href="{% url 'add_application' %}" class="btn btn-primary mb-3">
+    Add Application
+</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Status</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app.company }}</td>
+        <td>{{ app.role }}</td>
+        <td>{{ app.status }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

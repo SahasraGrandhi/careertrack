@@ -5,7 +5,18 @@ from .models import Application
 class ApplicationForm(forms.ModelForm):
     class Meta:
         model = Application
-        fields = '__all__'
+        fields = [
+            'company',
+            'role',
+            'status',
+            'application_link',
+            'notes_link',
+            'resume_used',
+            'experience_notes',
+            'strengths',
+            'improvements',
+            'mistakes',
+        ]
 
         widgets = {
             'company': forms.TextInput(attrs={

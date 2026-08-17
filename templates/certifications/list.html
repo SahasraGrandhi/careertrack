@@ -1,0 +1,94 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Certifications</h2>
+
+    <a href="{% url 'add_certification' %}"
+       class="btn btn-primary">
+
+        Add Certification
+
+    </a>
+
+</div>
+
+
+{% if certifications %}
+
+<div class="row g-4">
+
+    {% for certification in certifications %}
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {{ certification.name }}
+                </h5>
+
+                <p class="text-muted">
+                    {{ certification.provider }}
+                </p>
+
+                <p>
+                    Obtained:
+                    {{ certification.date }}
+                </p>
+
+                {% if certification.credential_link %}
+
+                <a href="{{ certification.credential_link }}"
+                   target="_blank"
+                   class="btn btn-outline-primary btn-sm">
+
+                    View Credential
+
+                </a>
+
+                {% endif %}
+
+                <a href="{% url 'certification_detail' certification.id %}"
+                   class="btn btn-outline-secondary btn-sm">
+
+                    Details
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="text-center py-5">
+
+    <h4>No certifications yet.</h4>
+
+    <p class="text-muted">
+        Add your first certification to start building your profile.
+    </p>
+
+    <a href="{% url 'add_certification' %}"
+       class="btn btn-primary">
+
+        Add Certification
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

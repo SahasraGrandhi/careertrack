@@ -21,11 +21,17 @@ from django.contrib.auth.views import LoginView
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    path('', LoginView.as_view(), name='login'),
+    path("", include("core.urls")),
      path('home/', home, name='home'),
 
     path('applications/', include('applications.urls')),
     path('portfolio/', include('portfolio.urls')),
 
     path('accounts/', include('django.contrib.auth.urls')),
+    path("", include("core.urls")),
+    path("accounts/", include("accounts.urls")),
+    path(
+    "certifications/",
+    include("certifications.urls")),
+    path("analytics/", include("analytics.urls")),
 ]

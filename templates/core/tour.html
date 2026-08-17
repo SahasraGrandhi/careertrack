@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            Explore CareerTrack
+        </h1>
+
+        <p class="lead text-muted">
+            Take a quick look around before creating your account.
+        </p>
+
+        <span class="badge bg-info text-dark">
+            Demo Mode
+        </span>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted">
+                        Applications
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        {{ application_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted">
+                        Projects
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        {{ project_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted">
+                        Certifications
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        {{ certification_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Applications -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4 class="mb-0">
+                    Recent Applications
+                </h4>
+
+                <span class="badge bg-secondary">
+                    Demo Data
+                </span>
+
+            </div>
+
+
+            {% for app in recent_applications %}
+
+            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+                <div>
+
+                    <h6 class="mb-1">
+                        {{ app.company }}
+                    </h6>
+
+                    <small class="text-muted">
+                        {{ app.role }}
+                    </small>
+
+                </div>
+
+
+                <span class="badge
+                    {% if app.status == 'Offer' %}
+                        bg-success
+                    {% elif app.status == 'Interview' %}
+                        bg-warning text-dark
+                    {% else %}
+                        bg-primary
+                    {% endif %}
+                ">
+
+                    {{ app.status }}
+
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Projects -->
+
+    <div class="card shadow-sm border-0 mb-5">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4 class="mb-0">
+                    Recent Projects
+                </h4>
+
+                <span class="badge bg-secondary">
+                    Demo Data
+                </span>
+
+            </div>
+
+
+            {% for project in recent_projects %}
+
+            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+                <h6 class="mb-0">
+                    {{ project.title }}
+                </h6>
+
+                <span class="badge
+                    {% if project.status == 'Completed' %}
+                        bg-success
+                    {% else %}
+                        bg-warning text-dark
+                    {% endif %}
+                ">
+
+                    {{ project.status }}
+
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- CTA -->
+
+    <div class="text-center">
+
+        <h3 class="fw-bold">
+            Ready to start tracking your own career?
+        </h3>
+
+        <p class="text-muted">
+            Create a free account and keep your applications,
+            projects and certifications organized.
+        </p>
+
+
+        <a href="{% url 'register' %}"
+           class="btn btn-primary px-4 me-2">
+
+            Create Account
+
+        </a>
+
+
+        <a href="{% url 'login' %}"
+           class="btn btn-outline-secondary px-4">
+
+            Login
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

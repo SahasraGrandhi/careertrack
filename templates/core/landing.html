@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1>CareerTrack</h1>
+
+    <p class="lead">
+        Track your applications, projects and career growth.
+    </p>
+
+    <a href="{% url 'login' %}" class="btn btn-primary">
+        Login
+    </a>
+
+    <a href="{% url 'register' %}" class="btn btn-success">
+        Register
+    </a>
+    <a href="{% url 'tour' %}" class="btn btn-outline-primary">
+        Take a Tour
+    </a>
+
+</div>
+
+{% endblock %}

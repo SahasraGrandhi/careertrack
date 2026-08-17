@@ -1,0 +1,49 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>Application Details</h2>
+
+<p><strong>Company:</strong> {{ app.company }}</p>
+
+<p><strong>Role:</strong> {{ app.role }}</p>
+
+<p><strong>Status:</strong> {{ app.status }}</p>
+
+<p><strong>Applied Date:</strong> {{ app.applied_date }}</p>
+
+<p><strong>Resume Used:</strong> {{ app.resume_used }}</p>
+
+<p><strong>Application Link:</strong>
+    <a href="{{ app.application_link }}">
+        {{ app.application_link }}
+    </a>
+</p>
+
+<p><strong>Notes Link:</strong>
+    <a href="{{ app.notes_link }}">
+        {{ app.notes_link }}
+    </a>
+</p>
+
+<p><strong>Experience Notes:</strong></p>
+<p>{{ app.experience_notes }}</p>
+
+<p><strong>Strengths:</strong></p>
+<p>{{ app.strengths }}</p>
+
+<p><strong>Improvements:</strong></p>
+<p>{{ app.improvements }}</p>
+
+<p><strong>Mistakes:</strong></p>
+<p>{{ app.mistakes }}</p>
+
+<a href="{% url 'update_application' app.id %}" class="btn btn-warning">
+    Edit
+</a>
+
+<a href="{% url 'application_list' %}" class="btn btn-secondary">
+    Back
+</a>
+
+{% endblock %}

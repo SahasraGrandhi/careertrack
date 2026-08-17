@@ -1,0 +1,68 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h2>{{ certification.name }}</h2>
+
+        <hr>
+
+        <p>
+            <strong>Provider:</strong>
+            {{ certification.provider }}
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ certification.date }}
+        </p>
+
+        {% if certification.credential_link %}
+
+        <p>
+            <strong>Credential:</strong>
+
+            <a href="{{ certification.credential_link }}"
+               target="_blank">
+
+                View Credential
+
+            </a>
+        </p>
+
+        {% endif %}
+
+
+        <div class="mt-4">
+
+            <a href="{% url 'update_certification' certification.id %}"
+               class="btn btn-warning">
+
+                Edit
+
+            </a>
+
+            <a href="{% url 'delete_certification' certification.id %}"
+               class="btn btn-danger">
+
+                Delete
+
+            </a>
+
+            <a href="{% url 'certification_list' %}"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
